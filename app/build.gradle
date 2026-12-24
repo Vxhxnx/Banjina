@@ -10,6 +10,24 @@ android {
         versionCode 2
         versionName '1.1'
     }
+    // La clé de signature reste hors du dépôt : sans elle, l'APK de publication n'est pas signé.
+    signingConfigs {
+        release {
+            def path = System.getenv('KEYSTORE_FILE')
+            if (path) {
+                storeFile file(path)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'banjina'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release
+        }
+    }
 }
 
 dependencies { compileOnly 'de.robv.android.xposed:api:82' }
