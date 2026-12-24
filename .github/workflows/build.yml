@@ -23,6 +23,13 @@ jobs:
         run: |
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/banjina.p12"
           echo "KEYSTORE_FILE=$RUNNER_TEMP/banjina.p12" >> "$GITHUB_ENV"
+      - name: Diagnostic clé (temporaire)
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "Taille du fichier décodé : $(wc -c < "$RUNNER_TEMP/banjina.p12") octets"
+          echo "Empreinte attendue      : 53a9f52a9dfe8194e54995e0a895a2837da084190529d0f20a6fc2f23b3afabf"
+          echo "Empreinte obtenue       : $(sha256sum "$RUNNER_TEMP/banjina.p12" | cut -d' ' -f1)"
+          keytool -list -keystore "$RUNNER_TEMP/banjina.p12" -storepass "$KEYSTORE_PASSWORD" -alias banjina || true
       - run: gradle :app:assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
