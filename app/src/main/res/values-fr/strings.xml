@@ -1,0 +1,13 @@
+<resources>
+    <string name="intro">Garde l\'écran allumé tant que vous le regardez. Quand l\'écran s\'assombrit, la caméra avant cherche une fois un visage.</string>
+    <string name="enabled">Activé</string>
+    <string name="allow">Autoriser la caméra</string>
+    <string name="test">Tester la détection</string>
+    <string name="looking">Je regarde…</string>
+    <string name="face">Visage détecté</string>
+    <string name="noface">Aucun visage</string>
+    <string name="dark">Trop sombre</string>
+    <string name="error">Caméra indisponible</string>
+    <string name="never">Module système : aucune vérification pour le moment. Activez Banjina dans LSPosed (Framework système), redémarrez, puis laissez l\'écran s\'assombrir.</string>
+    <string name="last">Le module système fonctionne. Dernière vérification : %1$s, %2$s</string>
+</resources>

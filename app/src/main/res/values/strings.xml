@@ -1,0 +1,13 @@
+<resources>
+    <string name="intro">Keeps the screen on while you look at it. When the screen dims, the front camera checks once for a face.</string>
+    <string name="enabled">Enabled</string>
+    <string name="allow">Allow the camera</string>
+    <string name="test">Test face detection</string>
+    <string name="looking">Looking…</string>
+    <string name="face">Face detected</string>
+    <string name="noface">No face detected</string>
+    <string name="dark">Too dark</string>
+    <string name="error">Camera unavailable</string>
+    <string name="never">System module: no check yet. Enable Banjina in LSPosed (System Framework), restart the phone, then let the screen dim.</string>
+    <string name="last">System module works. Last check: %1$s, %2$s</string>
+</resources>
