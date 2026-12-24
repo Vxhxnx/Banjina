@@ -14,7 +14,6 @@ import android.os.Messenger;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.os.UserHandle;
-import android.provider.Settings;
 
 import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.XC_MethodHook;
@@ -33,7 +32,6 @@ public class Hook implements IXposedHookLoadPackage {
     static final String PKG = "io.github.vxhxnx.banjina";
     static final String PING = PKG + ".PING";
     static final String PERMISSION = PKG + ".permission.SYSTEM";
-    static final String HIDE_DOT = "banjina_hide_dot";
     private static final int POLICY_BRIGHT = 3;
 
     private volatile int policy = -1;
@@ -45,11 +43,7 @@ public class Hook implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lp) {
-        if ("com.android.systemui".equals(lp.packageName)) {
-            Indicator.hook(lp.classLoader);
-            return;
-        }
-        if (!"android".equals(lp.packageName)) return;
+if (!"android".equals(lp.packageName)) return;
         try {
             Class<?> display = XposedHelpers.findClass(
                     "com.android.server.display.DisplayManagerService$LocalService", lp.classLoader);
@@ -104,11 +98,7 @@ public class Hook implements IXposedHookLoadPackage {
                 @Override
                 public void onReceive(Context c, Intent intent) {
                     try {
-                        if (intent.hasExtra("hide")) {
-                            Settings.Global.putInt(c.getContentResolver(), HIDE_DOT,
-                                    intent.getBooleanExtra("hide", false) ? 1 : 0);
-                        }
-                        setResultCode(VERSION);
+                            setResultCode(VERSION);
                     } catch (Throwable t) {
                         XposedBridge.log("Banjina: " + t);
                     }

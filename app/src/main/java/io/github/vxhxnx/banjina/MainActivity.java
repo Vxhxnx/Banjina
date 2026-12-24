@@ -19,7 +19,6 @@ import android.widget.TextView;
 public class MainActivity extends Activity {
     private TextView answer, status;
     private Button allow, test;
-    private Switch hide;
     private int module; // version du module qui répond, 0 si aucun
 
     @Override
@@ -41,17 +40,6 @@ public class MainActivity extends Activity {
         enabled.setChecked(prefs.getBoolean("enabled", true));
         enabled.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean("enabled", on).apply());
         page.addView(enabled);
-
-        hide = new Switch(this);
-        hide.setText(R.string.hide);
-        hide.setTextSize(18);
-        hide.setChecked(prefs.getBoolean("hide", false));
-        hide.setOnCheckedChangeListener((v, on) -> {
-            prefs.edit().putBoolean("hide", on).apply();
-            ping();
-        });
-        page.addView(hide);
-        text(page, getString(R.string.hide_help), 13).setPadding(0, 0, 0, pad / 2);
 
         allow = button(page, R.string.allow,
                 v -> requestPermissions(new String[]{Manifest.permission.CAMERA}, 1));
@@ -86,8 +74,7 @@ public class MainActivity extends Activity {
     }
 
     private void ping() {
-        Intent intent = new Intent(Hook.PING).setPackage("android")
-                .putExtra("hide", LookService.prefs(this).getBoolean("hide", false));
+        Intent intent = new Intent(Hook.PING).setPackage("android");
         sendOrderedBroadcast(intent, null, new BroadcastReceiver() {
             @Override
             public void onReceive(Context c, Intent i) {
