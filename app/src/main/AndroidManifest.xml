@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission android:name="io.github.vxhxnx.banjina.permission.SYSTEM" android:protectionLevel="signature" />
+    <uses-permission android:name="io.github.vxhxnx.banjina.permission.SYSTEM" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.front" android:required="false" />
     <application android:label="Banjina" android:icon="@drawable/ic_banjina"

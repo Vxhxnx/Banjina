@@ -8,6 +8,11 @@
     <string name="noface">Aucun visage</string>
     <string name="dark">Trop sombre</string>
     <string name="error">Caméra indisponible</string>
-    <string name="never">Module système : aucune vérification pour le moment. Activez Banjina dans LSPosed (Framework système), redémarrez, puis laissez l\'écran s\'assombrir.</string>
+    <string name="never">Module actif. Aucune vérification pour le moment : laissez l’écran arriver à la fin de sa veille.</string>
     <string name="last">Le module système fonctionne. Dernière vérification : %1$s, %2$s</string>
+    <string name="hide">Masquer le voyant caméra</string>
+    <string name="hide_help">Pour Banjina seulement. Cochez aussi Interface système dans LSPosed, puis redémarrez. Pas d’accès Internet, aucune image enregistrée.</string>
+    <string name="blocked">Caméra bloquée</string>
+    <string name="off">Désactivé</string>
+    <string name="inactive">Module non actif : vérifiez LSPosed puis redémarrez.</string>
 </resources>

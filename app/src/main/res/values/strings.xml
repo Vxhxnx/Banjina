@@ -8,6 +8,11 @@
     <string name="noface">No face detected</string>
     <string name="dark">Too dark</string>
     <string name="error">Camera unavailable</string>
-    <string name="never">System module: no check yet. Enable Banjina in LSPosed (System Framework), restart the phone, then let the screen dim.</string>
+    <string name="never">Module active. No check yet: let the screen reach the end of its timeout.</string>
     <string name="last">System module works. Last check: %1$s, %2$s</string>
+    <string name="hide">Hide the camera indicator</string>
+    <string name="hide_help">For Banjina only. Also tick System UI in LSPosed, then restart. No internet access, no picture saved.</string>
+    <string name="blocked">Camera blocked</string>
+    <string name="off">Disabled</string>
+    <string name="inactive">Module not active: check LSPosed, then restart the phone.</string>
 </resources>

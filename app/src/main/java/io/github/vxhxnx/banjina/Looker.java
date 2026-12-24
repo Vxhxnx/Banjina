@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.ImageFormat;
 import android.graphics.Matrix;
+import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraDevice;
@@ -75,12 +76,17 @@ class Looker {
                     @Override
                     public void onError(CameraDevice device, int error) {
                         device.close();
-                        finish(LookService.ERROR);
+                        finish(error == CameraDevice.StateCallback.ERROR_CAMERA_DISABLED
+                                ? LookService.BLOCKED : LookService.ERROR);
                     }
                 }, handler);
                 return;
             }
             finish(LookService.ERROR);
+        } catch (CameraAccessException e) {
+            Log.w("Banjina", e);
+            finish(e.getReason() == CameraAccessException.CAMERA_DISABLED
+                    ? LookService.BLOCKED : LookService.ERROR);
         } catch (Exception e) { // permission refusée, caméra occupée…
             Log.w("Banjina", e);
             finish(LookService.ERROR);
@@ -132,7 +138,8 @@ class Looker {
                 }
             }
             if (total / (W * H) < 25) {
-                last = LookService.DARK;
+                // Image presque noire : caméra bloquée (ou cachée) plutôt que pièce sombre.
+                last = total / (W * H) < 3 ? LookService.BLOCKED : LookService.DARK;
                 return;
             }
             last = LookService.NO_FACE;
